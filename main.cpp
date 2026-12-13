@@ -35,23 +35,23 @@ int main() {
 
         switch (choice) {
         case 1:
-            cout << "Введите радиус r: ";
+            cout << "Введите радиус r, см:";
             cin >> r;
             if (r < 0)
                 cout << "Ошибка: радиус не может быть отрицательным.\n";
             else
-                cout << "Объём = " << sphereVolume(r) << "\n";
+                cout << "Объём = " << sphereVolume(r) << "см^3\n";
             break;
         case 2:
-            cout << "Введите радиус r: ";
+            cout << "Введите радиус r, см:";
             cin >> r;
             if (r < 0)
                 cout << "Ошибка: радиус не может быть отрицательным.\n";
             else
-                cout << "Площадь поверхности = " << sphereSurface(r) << "\n";
+                cout << "Площадь поверхности = " << sphereSurface(r) << "см^3\n";
             break;
         case 0:
-            cout << "Работа завершена.\n";
+            cout << "Программа завершена.\n";
             break;
         default:
             cout << "Такого пункта нет.\n";
