@@ -1,0 +1,48 @@
+// Лабораторная работа N 1( ОПИ 8). Вариант 14.
+// Выполнил: Зырянов Р. А. 
+#include <iostream>
+#ifdef _WIN32
+#include <windows.h>
+#endif
+using namespace std;
+
+const double PI = 3.14159265358979;
+
+// Объём шара радиуса r
+double sphereVolume(double r) {
+    return 4.0 / 3.0 * PI * r * r * r;
+}
+
+int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);   // чтобы русский текст читался
+#endif
+    int choice;
+    double r;
+
+    do {
+        cout << "\n=== Вариант 14: расчёты для шара ===\n";
+        cout << "1. Объём\n";
+        cout << "0. Выход\n";
+        cout << "Выберите пункт: ";
+        if (!(cin >> choice)) break;
+
+        switch (choice) {
+        case 1:
+            cout << "Введите радиус r: ";
+            cin >> r;
+            if (r < 0)
+                cout << "Ошибка: радиус не может быть отрицательным.\n";
+            else
+                cout << "Объём = " << sphereVolume(r) << "\n";
+            break;
+        case 0:
+            cout << "Работа завершена.\n";
+            break;
+        default:
+            cout << "Такого пункта нет.\n";
+        }
+    } while (choice != 0);
+
+    return 0;
+}
