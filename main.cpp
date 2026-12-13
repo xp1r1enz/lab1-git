@@ -1,5 +1,5 @@
 // Лабораторная работа N 1( ОПИ 8). Вариант 14.
-// Выполнил: Зырянов Р. А. 
+// Выполнил: Зырянов Р. А.
 #include <iostream>
 #ifdef _WIN32
 #include <windows.h>
@@ -13,6 +13,11 @@ double sphereVolume(double r) {
     return 4.0 / 3.0 * PI * r * r * r;
 }
 
+// Площадь поверхности шара радиуса r
+double sphereSurface(double r) {
+    return 4 * PI * r * r;
+}
+
 int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);   // чтобы русский текст читался
@@ -23,6 +28,7 @@ int main() {
     do {
         cout << "\n=== Вариант 14: расчёты для шара ===\n";
         cout << "1. Объём\n";
+        cout << "2. Площадь поверхности\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         if (!(cin >> choice)) break;
@@ -35,6 +41,14 @@ int main() {
                 cout << "Ошибка: радиус не может быть отрицательным.\n";
             else
                 cout << "Объём = " << sphereVolume(r) << "\n";
+            break;
+        case 2:
+            cout << "Введите радиус r: ";
+            cin >> r;
+            if (r < 0)
+                cout << "Ошибка: радиус не может быть отрицательным.\n";
+            else
+                cout << "Площадь поверхности = " << sphereSurface(r) << "\n";
             break;
         case 0:
             cout << "Работа завершена.\n";
